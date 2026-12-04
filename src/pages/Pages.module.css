@@ -1,0 +1,11 @@
+.container{
+  padding: 1rem;
+  width:100%;
+  box-sizing: border-box;
+
+}
+.container h1{
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.3rem;
+}

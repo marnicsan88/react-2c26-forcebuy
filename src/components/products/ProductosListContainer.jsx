@@ -1,6 +1,9 @@
 import {useState, useEffect} from 'react'
 import ProductosList from "./ProductosList.jsx"
-import style from "../ListContainer.module.css"
+import Filter from "../filtro/Filter.jsx"
+import style from '../ListContainer.module.css'
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../../firebase/config.js';
 
 const ProductosListContainer = () => {
 
@@ -9,29 +12,32 @@ const ProductosListContainer = () => {
     const [error, setError] = useState('')
 
     useEffect(() => {
-        fetch("/data/productos.json")
-            .then(response => {
-                if(!response.ok){
-                    throw new Error("No se pudo cargar la información de los productos")
-                }
-                return response.json()
-            })
-            .then(datos => setProductos(datos))
-            .catch(error => setError(error.message)) 
-            .finally(() => setCargando(false))
-    }, []) 
+        const productosDB = collection(db,"productos")
+        getDocs(productosDB).then((resp) => {
+            setProductos(
+                resp.docs.map((doc) => {
+                    return{...doc.data(),id: doc.id}
+                })
+            );
+        })
+        .catch(error => setError(error.message)) 
+        .finally(() => setCargando(false))
+    }, []);
 
     return(
-            <div className={style.container}>
-                {
-                    cargando 
-                    ? ( <div className={style.loaderContainer}>
-                            <div className={style.spinner}></div>
-                            <span> Cargando... </span>
-                        </div>)
-                    : error ? <p>Error: {error}</p> 
-                    : <ProductosList productos={productos} />
-                }
+            <div style={{display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"center", width:"100%"}}>
+                <Filter />
+                <div className={style.container}>
+                    {
+                        cargando 
+                        ? ( <div className={style.loaderContainer}>
+                                <div className={style.spinner}></div>
+                                <span> Cargando... </span>
+                            </div>)
+                        : error ? <p>Error: {error}</p> 
+                        : <ProductosList productos={productos} />
+                    }
+                </div>
             </div>
     )
 }

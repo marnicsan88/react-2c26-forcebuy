@@ -1,0 +1,86 @@
+.sinResultados{
+    background: linear-gradient(180deg, #263B5C, #1A2233);
+    padding: 1rem;
+    box-sizing: border-box;
+    width: 100%;
+    font-weight: 800;
+    border-radius: 0.3rem;
+    margin-bottom:2rem;
+}
+
+.cartHeader{
+  box-shadow:
+        rgba(255, 255, 255, 0.2) 1px 1px inset,
+        rgba(255, 255, 255, 0.1) -1px -1px inset,
+        rgba(0, 0, 0, 0.15) 1px 3px 24px -1px;
+  background: linear-gradient(180deg, #263B5C, #1A2233);
+  padding:0.7rem
+}
+
+.cartHeader p{
+  font-size: 1rem;
+  font-weight:600;
+  margin: 0;
+}
+
+.cardH{
+  padding: 0.65rem 0.75rem;
+  font-size: 0.85rem;
+  background: linear-gradient(135deg, #FFFFFF, #F1F5F9);
+  border-bottom: 2px solid #263B5C;
+}
+
+.cardH p{
+    color: #263B5C
+}
+
+.cardH h4{
+    color: #263B5C
+}
+
+.grillaCarrito {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.8fr) minmax(70px, 0.7fr) minmax(95px, 1fr) minmax(85px, 0.9fr);
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nombre {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.cantidad {
+  text-align: center;
+}
+
+.precio,
+.subtotal {
+  text-align: right;
+  font-variant-numeric: tabular-nums; /* hace que todos los números ocupen el mismo ancho */
+}
+
+@media (max-width: 768px) {
+  .grillaCarrito {
+    /* Mantenemos las 4 columnas alineadas con el header */
+    grid-template-columns: minmax(85px, 1.6fr) minmax(52px, 0.7fr) minmax(72px, 0.9fr) minmax(68px, 0.85fr);
+    gap: 0.4rem;
+  }
+
+  .cartHeader,
+  .cardH {
+    padding: 0.5rem;
+  }
+
+  .cartHeader p {
+    font-size: 0.8rem;
+  }
+
+  .cardH {
+    font-size: 0.78rem;
+  }
+}

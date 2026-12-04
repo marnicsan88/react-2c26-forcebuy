@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react'
 import PersonalList from "./PersonalList.jsx"
-import style from "../ListContainer.module.css"
+import style from '../ListContainer.module.css'
 
 const PersonalListContainer = () => {
 

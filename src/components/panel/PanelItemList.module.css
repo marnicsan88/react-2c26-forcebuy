@@ -1,0 +1,8 @@
+.sinResultados{
+  background: linear-gradient(180deg, #263B5C, #1A2233);
+    padding: 1rem;
+    box-sizing: border-box;
+    width: 100%;
+    font-weight: 800;
+    border-radius: 0.3rem;
+}

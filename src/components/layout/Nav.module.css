@@ -1,26 +1,64 @@
+.nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 0.5vw, 1rem);
+  padding: 0;
+  margin: 0;
+}
 
 .nav ul {
   display: flex;
   list-style: none;
   justify-content: center;
   flex-wrap: wrap;
-  gap: clamp(1rem, 2vw, 1rem); 
+  gap: clamp(1.2rem, 2vw, 1.2rem);
   padding: 0;
   margin: 0;
 }
 
-.nav ul a{
-    color: #9CA8BA;
-    text-decoration: none;
-    padding: 0.5rem
-    
+.nav ul a {
+  color: #9CA8BA;
+  text-decoration: none;
+  padding: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  min-width: 100%;
 }
 
 .nav ul a:hover {
   color: #38BDF8;
-  background-color: #111827;
+  background-color: #111827
 }
 
 .nav ul a.active {
   color: #F5F7FA;
+}
+
+.cartQuantity {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+}
+
+.nav button {
+  border-radius: 1rem;
+  padding: 0.5rem 0.3rem;
+  color: #F5F7FA;
+  display: inline-block;
+  font: normal bold 0.8rem "Inter", sans-serif;
+  text-align: center;
+  transition: 0.2s ease;
+  border: 0;
+  background: linear-gradient(135deg, #252B2F, #000);
+}
+
+.nav button:hover {
+    background:     linear-gradient(135deg, #000, #252B2F);
+    border-color:   #C5CBD0;
+    box-shadow:     0 0 12px rgba(56, 189, 248, 0.5);
 }

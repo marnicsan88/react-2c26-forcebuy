@@ -1,8 +1,19 @@
 import styles from "./Boton.module.css"
+import {Link} from 'react-router-dom'
 
-const Boton = ({nombre , color, accion}) => {
+const Boton = ({to=false, children , color="", accion, disabled}) => {
+    if(to){
+        return(
+            <Link to={to} className={`${styles.btn} ${styles[color]}`} disabled={disabled}>
+                {children}
+            </Link>
+        )
+    }
+
     return(
-        <button className={styles[color]} onClick={accion}>{nombre}</button>
+        <button className={`${styles.btn} ${styles[color]}`} onClick={accion} disabled={disabled}>
+            {children}
+        </button>
     )
 }
 

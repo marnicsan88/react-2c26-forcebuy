@@ -5,7 +5,7 @@
   justify-content:space-evenly;
   flex-direction: column;
   gap: 0.5rem;
-  height: clamp(23rem, 15vw, 25rem); 
+  height: clamp(20rem, 15vw, 25rem); 
   width: clamp(10rem, 10vw, 20rem); 
   box-shadow:
         rgba(255, 255, 255, 0.2) 1px 1px inset,
@@ -26,9 +26,8 @@
   flex: 1;
   display: flex;
   align-items: start;
-  justify-content:space-evenly;
+  justify-content:space-between;
   flex-direction: column;
-  gap: 0.5rem;
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -37,7 +36,7 @@
 
 .card a p{
   text-align: left;
-  min-height: 2rem;
+  min-height: 3rem;
   font-size: 1rem
 }
 
@@ -45,7 +44,7 @@
   width: 100%;
   display: flex;
   align-items: start;
-  justify-content: start;
+  justify-content: center;  
   height: clamp(10rem, 5vw, 15rem);
 }
 
