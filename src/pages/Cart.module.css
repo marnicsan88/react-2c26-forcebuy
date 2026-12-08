@@ -8,6 +8,10 @@
     margin-bottom:2rem;
 }
 
+h3{
+  color: #38BDF8
+}
+
 .cartHeader{
   box-shadow:
         rgba(255, 255, 255, 0.2) 1px 1px inset,
