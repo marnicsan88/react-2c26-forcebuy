@@ -6,8 +6,6 @@
 }
 
 main {
-  flex: 1;
   background-color: #111827;
   font-family: "Inter", sans-serif;
-  display: flex;
 }
