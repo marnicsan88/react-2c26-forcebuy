@@ -1,13 +1,12 @@
 import styles from "./Nav.module.css"
 import { useCarrito } from "../../context/CartContext.jsx"
-import { useAuth } from "../../context/AuthContext.jsx"
 import { Link } from "react-router-dom"
-import Boton from "../cta/Boton.jsx"
+import { useAuth } from "../../context/AuthContext.jsx"
 
 const Nav = () => {
-    const { user, logout } = useAuth();
     const { getCartQuantity } = useCarrito();
     const totalItems = getCartQuantity()
+    const { user } = useAuth();
 
     return (
         <div className={styles.nav}>
@@ -39,13 +38,6 @@ const Nav = () => {
                     </Link>
                 </li>
             </ul>
-            {
-                user &&
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "end", gap: "0.5rem", boxSizing: "border-box", fontSize:"0.8rem" }}>
-                    <span>¡Hola, {user.email}!</span>
-                    <button onClick={logout}>Cerrar Sesión</button>
-                </div>
-            }
         </div>
     )
 }

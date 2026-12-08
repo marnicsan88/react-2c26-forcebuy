@@ -45,20 +45,12 @@
   padding: 0;
 }
 
-.nav button {
-  border-radius: 1rem;
-  padding: 0.5rem 0.3rem;
-  color: #F5F7FA;
-  display: inline-block;
-  font: normal bold 0.8rem "Inter", sans-serif;
-  text-align: center;
-  transition: 0.2s ease;
-  border: 0;
-  background: linear-gradient(135deg, #252B2F, #000);
-}
+@media (max-width: 768px) {
+  .nav{
+    width:100%
+  }
+  .nav ul{
+    gap:0
 
-.nav button:hover {
-    background:     linear-gradient(135deg, #000, #252B2F);
-    border-color:   #C5CBD0;
-    box-shadow:     0 0 12px rgba(56, 189, 248, 0.5);
+  }
 }

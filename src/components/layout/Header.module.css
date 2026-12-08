@@ -1,27 +1,122 @@
-
-.header{
+.header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   padding: 1vw;
+  padding-bottom: 0;
   font-family: "Orbitron", sans-serif;
 }
 
-.header div.bienvenida a{
+.header div.bienvenida a {
   display: flex;
   align-items: center;
   text-decoration: none;
 }
 
-.header h1{
-    color: #F5F7FA;
-    font-size: clamp(2rem, 2vw, 4rem);
-    font-family: inherit;
+.header h1 {
+  color: #F5F7FA;
+  font-size: clamp(2rem, 2vw, 4rem);
+  font-family: inherit;
 }
 
-.header .logo{
-  width: clamp(2rem, 4vw, 4rem); 
+.header .logo {
+  width: clamp(2rem, 4vw, 4rem);
   height: auto;
   padding-right: 0.5rem;
+}
+
+.headerSearch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 1rem;
+    padding-top: 0;
+    height: 3.5rem
+}
+
+.searchForm {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 400px;
+    position: absolute;
+}
+
+.searchInput {
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.5rem;
+    padding: 0.5rem 2.5rem 0.5rem 1rem;
+    border-radius: 5rem;
+    font-family: "Anta", sans-serif;
+    font-size: 1rem;
+    border: none;
+}
+
+.clearButton {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.usuario button {
+  border-radius: 1rem;
+  padding: 0.5rem 0.3rem;
+  color: #F5F7FA;
+  display: inline-block;
+  font: normal bold 0.8rem "Inter", sans-serif;
+  text-align: center;
+  transition: 0.2s ease;
+  border: 0;
+  background: linear-gradient(135deg, #252B2F, #000);
+}
+
+.usuario button:hover {
+    background:     linear-gradient(135deg, #000, #252B2F);
+    border-color:   #C5CBD0;
+    box-shadow:     0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+@media (max-width: 768px) {
+
+    .headerSearch {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1rem 2rem;
+        padding-bottom: 3rem;
+    }
+
+    .usuario {
+        order: 1;
+        margin: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+    .searchForm {
+        position: relative;
+        left: auto;
+        transform: none;
+        order: 2;
+        width: 100%;
+        max-width: 320px;
+    }
+
 }

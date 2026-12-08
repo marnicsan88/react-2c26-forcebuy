@@ -1,12 +1,12 @@
 import {useState, useEffect} from 'react'
 import ProductosList from "./ProductosList.jsx"
-import Filter from "../filtro/Filter.jsx"
+import { useSearch } from "../../context/SearchContext";
 import style from '../ListContainer.module.css'
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../firebase/config.js';
 
 const ProductosListContainer = () => {
-
+    const { busqueda } = useSearch();
     const [productos, setProductos] = useState([])
     const [cargando, setCargando] = useState(true)
     const [error, setError] = useState('')
@@ -24,9 +24,12 @@ const ProductosListContainer = () => {
         .finally(() => setCargando(false))
     }, []);
 
+    const productosFiltrados = productos.filter(producto =>
+        producto.nombre.toLowerCase().includes(busqueda.toLowerCase())
+    );
+
     return(
             <div style={{display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"center", width:"100%"}}>
-                <Filter />
                 <div className={style.container}>
                     {
                         cargando 
@@ -35,7 +38,7 @@ const ProductosListContainer = () => {
                                 <span> Cargando... </span>
                             </div>)
                         : error ? <p>Error: {error}</p> 
-                        : <ProductosList productos={productos} />
+                        : <ProductosList productos={productosFiltrados} />
                     }
                 </div>
             </div>
