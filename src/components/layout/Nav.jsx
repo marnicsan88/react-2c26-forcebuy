@@ -33,7 +33,7 @@ const Nav = () => {
                     )}
                 <li>
                     <Link to="carrito" className={styles.cartLink}>
-                        Carrito {console.log(totalItems)}
+                        Carrito
                         <span className={styles.cartQuantity}>({totalItems})</span>
                     </Link>
                 </li>

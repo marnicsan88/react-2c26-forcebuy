@@ -21,7 +21,6 @@ export const CartProvider = ({ children }) => {
                     ? { ...item, cantidad: item.cantidad + 1 }
                     : item
             );
-            console.log(updatedCart)
             setCart(updatedCart);
         } else {
             setCart(prevCart => [...prevCart, { ...product, cantidad: 1 }]);

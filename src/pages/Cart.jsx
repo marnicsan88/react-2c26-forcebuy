@@ -41,7 +41,6 @@ const Cart = () => {
                             <p className={cartStyles.cantidad}>Cantidad</p>
                             <p className={cartStyles.precio}>Precio Unit.</p>
                             <p className={cartStyles.subtotal}>Subtotal</p>
-                            {console.log(cart)}
                         </div>
                         {
                             

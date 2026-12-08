@@ -37,8 +37,17 @@ const ProductosListContainer = () => {
                                 <div className={style.spinner}></div>
                                 <span> Cargando... </span>
                             </div>)
-                        : error ? <p>Error: {error}</p> 
-                        : <ProductosList productos={productosFiltrados} />
+                        : error 
+                            ? <p>Error: {error}</p> 
+                            : productosFiltrados.length === 0 
+                                ? ( <div className={style.sinResultados}>
+                                    {
+                                        busqueda
+                                            ? `No se encontraron productos que coincidan con "${busqueda}".`
+                                            : "No hay productos disponibles."
+                                    }
+                                </div>) 
+                                : <ProductosList productos={productosFiltrados} />
                     }
                 </div>
             </div>
